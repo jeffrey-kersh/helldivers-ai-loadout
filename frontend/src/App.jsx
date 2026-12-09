@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { playstyles, enemies, armors, gear } from './data'
 import { recommend } from './api'
 
@@ -32,6 +32,34 @@ function Slot({ label, value }) {
     <div className="slot">
       <span className="slot-label">{label}</span>
       <span className="slot-value">{value}</span>
+    </div>
+  )
+}
+
+const MESSAGES = [
+  'Working on your loadout…',
+  'Choosing gear that suits the enemy front…',
+  'Checking the build against the game rules…',
+  'Still working. The AI can take a little while, especially if it needs a retry.',
+]
+
+function Loading() {
+  const [seconds, setSeconds] = useState(0)
+
+  useEffect(() => {
+    const id = setInterval(() => setSeconds((s) => s + 1), 1000)
+    return () => clearInterval(id)
+  }, [])
+
+  const message = MESSAGES[Math.min(Math.floor(seconds / 5), MESSAGES.length - 1)]
+
+  return (
+    <div className="loading" role="status">
+      <p className="loading-msg">{message}</p>
+      <div className="track" aria-hidden="true" />
+      <p className="loading-sub" aria-hidden="true">
+        {seconds}s · The site is working, this just takes a moment.
+      </p>
     </div>
   )
 }
@@ -153,7 +181,7 @@ export default function App() {
                 .map((t) => <li key={t}>{t}</li>)}
             </ul>
 
-            {loading && <p className="status" role="status">Building your loadout…</p>}
+            {loading && <Loading />}
             {error && (
               <p className="status error" role="alert">
                 Could not build a loadout. {error} Try again, or change your picks.
@@ -168,7 +196,7 @@ export default function App() {
                   <Slot label="Secondary" value={result.secondary} />
                   <Slot label="Grenade" value={result.grenade} />
                   <Slot label="Booster" value={result.booster} />
-                  {result.strategems.map((s, i) => <Slot key={i} label={`Strategem ${i + 1}`} value={s} />)}
+                  {result.stratagems.map((s, i) => <Slot key={i} label={`Stratagem ${i + 1}`} value={s} />)}
                 </div>
                 <aside className="why">
                   <h2>Why this build</h2>
