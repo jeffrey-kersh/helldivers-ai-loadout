@@ -1,0 +1,15 @@
+{
+  "_note": "SAMPLE notes. Check and expand from the wiki. counter_tags are item tags that work well against the front.",
+  "terminids": {
+    "notes": "Large bug swarms plus a few heavily armored threats. Crowd control and mobility matter most.",
+    "counter_tags": ["crowd-control", "mobility"]
+  },
+  "automatons": {
+    "notes": "Robot army with many heavily armored units. Anti-armor weapons matter most.",
+    "counter_tags": ["anti-tank"]
+  },
+  "illuminate": {
+    "notes": "Alien invaders. Mix of groups and tougher units, so a balanced build works.",
+    "counter_tags": ["crowd-control", "anti-tank"]
+  }
+}
