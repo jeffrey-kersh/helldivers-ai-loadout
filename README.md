@@ -53,6 +53,7 @@ The dataset has no ready-made tags, so `data.py` derives the four used by the ap
 │   ├── retrieve.py                # picks candidate items and enemy 
 │   ├── llm.py                     # prompt and Gemini call
 │   ├── validate.py                # rule checks on the model's answer
+|   ├── test_validate.py           # offline tests
 │   ├── schemas.py                 # request and response shapes
 │   ├── requirements.txt
 │   └── .env.example
@@ -121,8 +122,9 @@ Course requirement: the tools we used while building, and how.
 
 | Tool | How we used it |
 |---|---|
-| Claude | planning, code generation, debugging, documentation |
-| Google Gemini API | The model inside the app: it chooses the loadout and writes the explanation. |
+| Claude | Claude helped the team adapt the application framework to the game, draft code, debug issues, and document setup |
+| Google Gemini API | handles the live recommendations and explanations |
+| ChatGPT & Codex | review the implementation, prepare an offline demonstration, and assist with evaluation and report drafting |
 
 ## Limitations
 
